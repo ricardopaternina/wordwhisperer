@@ -75,6 +75,36 @@ COMPUTE_TYPE = "float16"     # ...and then "int8"
 
 **Other keyboard layouts:** `Ç` is on Spanish and Catalan keyboards. On other layouts, change `HOTKEY` and also the release key `"ç"` in the `on_release_key(...)` calls.
 
+## 📦 Manual setup (what install.ps1 does)
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-large-v3', local_dir='models/large-v3')"
+.\venv\Scripts\python.exe voz_global.py
+```
+
+> The `nvidia-*` packages in `requirements.txt` bring the CUDA libraries (cuBLAS, cuDNN) into the `venv`, so you don't need a system-wide CUDA install. The scripts register those DLLs before loading the model.
+
+## 📊 Example output
+
+The console window when `VOZ_GLOBAL.bat` starts (the messages are in Spanish):
+
+```
+Cargando modelo large-v3 en GPU...
+Calentando la GPU (un momento)...
+============================================================
+  DICTADO GLOBAL ACTIVO  ·  modo: ambos
+  TOQUE = dictado largo (toca otra vez para enviar)  ·  MANTENER = walkie-talkie
+  (Ctrl+Shift+Q para salir)
+  Deja esta ventana abierta (puedes minimizarla).
+============================================================
+```
+
+After that, the window stays quiet: your dictated text appears in whatever app has the cursor.
+
+`test_gpu.py` prints the warm-up time and two warm runs on 5 s of audio. On an RTX 5070 Ti Laptop each warm run takes about 0.9 s.
+
 ## 🏗 Architecture
 
 ```
@@ -86,6 +116,7 @@ wordwhisperer/
 ├── DICTAR.bat              # launcher
 ├── install.ps1             # venv + libraries + model
 ├── requirements.txt
+├── CHANGELOG.md
 ├── vocabulary.example.txt  # template for your vocabulary.txt
 ├── venv/                   # created by install.ps1 (git-ignored)
 └── models/large-v3/        # created by install.ps1 (git-ignored)
