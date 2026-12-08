@@ -1,0 +1,6 @@
+Dictado en español, médico y técnico. Gastroenterología, endoscopia digestiva,
+colonoscopia, colangiopancreatografía retrógrada endoscópica, cápsula
+endoscópica, enfermedad de Crohn, colitis ulcerosa, pólipo, adenoma,
+Helicobacter pylori.
+Informática: Claude, Claude Code, Whisper, large-v3, modelo de lenguaje,
+Linux, PowerShell, GPU, hotkey, enter, intro.

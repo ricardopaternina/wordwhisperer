@@ -1,0 +1,10 @@
+# Heavy, local-only
+venv/
+models/
+__pycache__/
+
+# Your personal vocabulary (names, projects): never published
+vocabulary.txt
+
+# Private project notes
+wordwhisperer_proyecto.json
